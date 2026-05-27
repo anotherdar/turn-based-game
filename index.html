@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battle Quest — JS Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/scene.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arena: { DEFAULT: '#1a1c2c', light: '#29366f', accent: '#b13e53' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen text-slate-100">
+
+  <div id="parallax-scene" aria-hidden="true">
+    <div class="parallax-layer parallax-layer--sky"></div>
+    <div class="parallax-layer parallax-layer--mountains"></div>
+    <div class="parallax-layer parallax-layer--foreground"></div>
+    <div class="parallax-vignette"></div>
+    <div class="parallax-scanlines"></div>
+  </div>
+
+  <div id="game-root" class="max-w-3xl mx-auto p-4 space-y-4 relative">
+
+    <header class="text-center py-4 game-panel">
+      <div class="flex justify-end px-2 -mt-1 mb-1">
+        <button id="mute-btn" type="button" class="text-slate-400 hover:text-white" title="Toggle sound">🔊 SND</button>
+      </div>
+      <p id="wave-indicator" class="text-slate-400 uppercase">Battle 1 / 3</p>
+      <h1 class="text-white mt-2">Battle Quest</h1>
+      <p id="turn-indicator" class="mt-2">Your turn</p>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <section id="hero-panel" class="game-panel p-4">
+        <div class="flex items-center gap-3 mb-3">
+          <img id="hero-sprite" src="assets/images/hero.svg" alt="Hero" class="character-sprite character-sprite--hero" />
+          <div>
+            <h2 id="hero-name" class="text-white">Hero</h2>
+            <p id="hero-hp-text" class="text-slate-400 mt-1">HP 100 / 100</p>
+          </div>
+        </div>
+        <div class="pixel-bar">
+          <div id="hero-hp-bar" class="pixel-bar__fill pixel-bar__fill--hp" style="width: 100%"></div>
+        </div>
+        <p id="hero-mana-text" class="text-slate-400 mt-2">MP 50 / 50</p>
+        <div class="pixel-bar pixel-bar--sm mt-1">
+          <div id="hero-mana-bar" class="pixel-bar__fill pixel-bar__fill--mp" style="width: 100%"></div>
+        </div>
+        <div id="hero-status" class="flex flex-wrap gap-2 mt-2 min-h-[1.5rem]"></div>
+      </section>
+
+      <section id="enemy-panel" class="game-panel p-4">
+        <div class="flex items-center gap-3 mb-3">
+          <img id="enemy-sprite" src="assets/images/enemies/goblin.svg" alt="Enemy" class="character-sprite character-sprite--enemy" />
+          <div>
+            <h2 id="enemy-name" class="text-white">Goblin</h2>
+            <p id="enemy-hp-text" class="text-slate-400 mt-1">HP 60 / 60</p>
+          </div>
+        </div>
+        <div class="pixel-bar">
+          <div id="enemy-hp-bar" class="pixel-bar__fill pixel-bar__fill--hp" style="width: 100%; background: #b13e53"></div>
+        </div>
+        <div id="enemy-status" class="flex flex-wrap gap-2 mt-2 min-h-[1.5rem]"></div>
+      </section>
+
+    </main>
+
+    <section id="actions" class="grid grid-cols-2 md:grid-cols-4 gap-2">
+      <button data-action="attack"  class="action-btn pixel-btn bg-arena-accent py-3 text-white">ATK</button>
+      <button data-action="defend"  class="action-btn pixel-btn bg-slate-600 py-3 text-white">DEF</button>
+      <button data-action="skill-1" class="action-btn pixel-btn bg-purple-700 py-3 text-white">PWR</button>
+      <button data-action="skill-2" class="action-btn pixel-btn bg-emerald-800 py-3 text-white">PSN</button>
+    </section>
+
+    <section id="spells" class="game-panel p-4">
+      <h3 class="text-cyan-300 mb-2">SPELLS</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+        <button data-action="spell-heal"   data-mana-cost="15" class="spell-btn action-btn pixel-btn bg-cyan-800 py-3 text-white">HEAL 15</button>
+        <button data-action="spell-buff"   data-mana-cost="12" class="spell-btn action-btn pixel-btn bg-amber-800 py-3 text-white">BUFF 12</button>
+        <button data-action="spell-debuff" data-mana-cost="10" class="spell-btn action-btn pixel-btn bg-violet-800 py-3 text-white">DEBF 10</button>
+      </div>
+    </section>
+
+    <section class="game-panel p-4">
+      <h3 class="text-slate-400 mb-2">LOG</h3>
+      <ul id="battle-log" class="space-y-1 max-h-40 overflow-y-auto"></ul>
+    </section>
+
+    <div id="overlay" class="hidden absolute inset-0 bg-black/80 flex items-center justify-center z-10">
+      <div class="game-panel p-8 text-center space-y-4 max-w-sm">
+        <h2 id="overlay-title" class="text-white">Victory!</h2>
+        <p id="overlay-message" class="text-slate-300"></p>
+        <button id="overlay-btn" class="pixel-btn bg-arena-accent px-6 py-3 text-white">Continue</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

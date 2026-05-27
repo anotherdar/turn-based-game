@@ -1,0 +1,219 @@
+/* Pixel art battle scene */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --px-bg: #1a1c2c;
+  --px-panel: #29366f;
+  --px-panel-border: #566c86;
+  --px-accent: #b13e53;
+  --px-text: #f4f4f4;
+  --px-muted: #94b0b2;
+  --px-hp: #38b764;
+  --px-mp: #41a6f6;
+  --px-hp-bg: #1a1c2c;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: pixelated;
+}
+
+#parallax-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--px-bg);
+}
+
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: pixelated;
+}
+
+.parallax-layer--sky {
+  background-image: url('../assets/images/parallax/sky.svg');
+}
+
+.parallax-layer--mountains {
+  background-image: url('../assets/images/parallax/mountains.svg');
+  background-position: center 75%;
+}
+
+.parallax-layer--foreground {
+  background-image: url('../assets/images/parallax/foreground.svg');
+}
+
+.parallax-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+.parallax-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+.character-sprite {
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 #1a1c2c);
+  transition: none;
+}
+
+.character-sprite--hero { transform: scaleX(1); }
+.character-sprite--enemy { transform: scaleX(-1); }
+
+.game-panel {
+  background: var(--px-panel) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 4px solid var(--px-panel-border) !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.35),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.08),
+    4px 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+#game-root {
+  position: relative;
+  z-index: 1;
+}
+
+#game-root h1 {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-shadow: 2px 2px 0 #1a1c2c;
+}
+
+#game-root h2 { font-size: 0.65rem; line-height: 1.8; }
+#game-root h3 { font-size: 0.55rem; line-height: 1.8; }
+
+#game-root p,
+#game-root li,
+#game-root button,
+#game-root span {
+  font-size: 0.5rem;
+  line-height: 1.8;
+}
+
+#turn-indicator { color: #ffcd75 !important; }
+
+.pixel-bar {
+  border: 3px solid #1a1c2c;
+  background: var(--px-hp-bg);
+  height: 14px;
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pixel-bar--sm { height: 10px; }
+
+.pixel-bar__fill {
+  height: 100%;
+  transition: width 0.2s steps(10);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pixel-bar__fill--hp { background: var(--px-hp); }
+.pixel-bar__fill--mp { background: var(--px-mp); }
+
+.pixel-btn {
+  font-family: 'Press Start 2P', monospace;
+  border: 3px solid #1a1c2c;
+  border-radius: 0 !important;
+  box-shadow:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.35),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.12),
+    3px 3px 0 rgba(0, 0, 0, 0.5);
+  transition: none;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translate(1px, 1px);
+  box-shadow:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.35),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.12),
+    2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pixel-badge {
+  font-size: 0.4rem !important;
+  border: 2px solid #1a1c2c;
+  border-radius: 0;
+  padding: 2px 4px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes shake-flip {
+  0%, 100% { transform: scaleX(-1) translateX(0); }
+  25% { transform: scaleX(-1) translateX(-4px); }
+  75% { transform: scaleX(-1) translateX(4px); }
+}
+
+@keyframes lunge-right {
+  0%, 100% { transform: translateX(0) scaleX(1); }
+  50% { transform: translateX(8px) scaleX(1); }
+}
+
+@keyframes lunge-left {
+  0%, 100% { transform: translateX(0) scaleX(-1); }
+  50% { transform: translateX(-8px) scaleX(-1); }
+}
+
+@keyframes spell-flash {
+  0%, 100% { filter: drop-shadow(3px 3px 0 #1a1c2c); }
+  50% { filter: drop-shadow(0 0 0 #73eff7) drop-shadow(0 0 8px #73eff7); }
+}
+
+.panel-shake { animation: shake 0.3s steps(4); }
+.panel-shake-enemy .character-sprite--enemy { animation: shake-flip 0.3s steps(4); }
+.panel-shake-hero .character-sprite--hero { animation: shake 0.3s steps(4); }
+
+.sprite-lunge-hero { animation: lunge-right 0.2s steps(3); }
+.sprite-lunge-enemy { animation: lunge-left 0.2s steps(3); }
+.sprite-spell { animation: spell-flash 0.35s steps(4); }
+
+#battle-log {
+  scrollbar-width: thin;
+  scrollbar-color: #566c86 #1a1c2c;
+}
+
+#mute-btn { font-size: 0.45rem !important; }
